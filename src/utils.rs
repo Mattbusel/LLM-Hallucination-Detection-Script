@@ -158,8 +158,14 @@ pub fn detect_issues(analysis: &TokenAnalysis) -> Vec<String> {
 
     // Check for overconfident sequences
     let mut overconfident_streak = 0;
-    for token in &analysis.tokens {
-        if token.confidence > 0.95 {
+    // A final non-overconfident item closes a streak at the end of the input.
+    for overconfident in analysis
+        .tokens
+        .iter()
+        .map(|token| token.confidence > 0.95)
+        .chain([false])
+    {
+        if overconfident {
             overconfident_streak += 1;
         } else {
             if overconfident_streak > 5 {
@@ -233,6 +239,27 @@ mod tests {
         assert_eq!(metrics.low_confidence_tokens, 1);
         assert_eq!(metrics.flagged_tokens, 2);
         assert!((metrics.avg_confidence - 0.6667).abs() < 0.001);
+    }
+
+    #[test]
+    fn test_detect_issues_reports_streak_ending_at_last_token() {
+        let mut analysis = TokenAnalysis {
+            tokens: (0..7)
+                .map(|index| TokenInfo {
+                    text: index.to_string(),
+                    confidence: 0.99,
+                })
+                .collect(),
+            flags: vec![],
+        };
+
+        assert_eq!(
+            detect_issues(&analysis),
+            vec!["Detected long sequence of overconfident tokens (potential hallucination)"]
+        );
+
+        analysis.tokens.truncate(5);
+        assert!(detect_issues(&analysis).is_empty());
     }
 
     #[test]
