@@ -1,8 +1,8 @@
 [package]
 name = "llm-token-visualizer"
-version = "0.7.1"
+version = "0.7.2"
 edition = "2021"
-rust-version = "1.88"
+rust-version = "1.85"
 description = "Your LLM already says which words it guessed: flag low-confidence spans from token logprobs, no second model call, and render per-token confidence as terminal, HTML or Markdown."
 license = "MIT"
 repository = "https://github.com/Mattbusel/LLM-Hallucination-Detection-Script"

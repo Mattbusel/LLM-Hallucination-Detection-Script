@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.2] - 2026-12-14
+
+- Minimum Rust version lowered from 1.88 to 1.85, so projects on a 1.85 MSRV can depend on it without raising theirs (checked: `cargo +1.85.0 test`, all targets, default features, and `cargo +1.85.0 check --lib --no-default-features`). No code change.
+
 ## [0.7.1] - 2026-11-16
 
 - Package metadata only: `repository` points at https://github.com/Mattbusel/LLM-Hallucination-Detection-Script (the GitHub repository, where issues, releases and the dependents graph are), no code change from 0.7.0.
