@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: new project site at https://mattbusel.github.io/LLM-Hallucination-Detection-Script/ ("The model already told you which words it guessed."), with install box, linked proof numbers and structured data; new social preview card.
+
 ## [0.7.2] - 2026-12-14
 
 - Minimum Rust version lowered from 1.88 to 1.85, so projects on a 1.85 MSRV can depend on it without raising theirs (checked: `cargo +1.85.0 test`, all targets, default features, and `cargo +1.85.0 check --lib --no-default-features`). No code change.
